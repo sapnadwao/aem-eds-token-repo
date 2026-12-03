@@ -1,0 +1,29 @@
+{
+  "_comment": "This file was generated automatically by Supernova.io and should not be changed manually. To modify the format or content of this file, please contact your design system team.",
+  "color": {
+    "text-primary": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "text-secondary": {
+      "value": "#5c6c75",
+      "type": "color"
+    },
+    "background-page": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "brand-primary": {
+      "value": "#00684a",
+      "type": "color"
+    },
+    "brand-accent": {
+      "value": "#00ed64",
+      "type": "color"
+    },
+    "link-default": {
+      "value": "#00684a",
+      "type": "color"
+    }
+  }
+}

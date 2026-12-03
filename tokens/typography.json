@@ -1,0 +1,12 @@
+{
+  "font": {
+    "family": {
+      "body": { "value": "Roboto, Arial, sans-serif" },
+      "heading": { "value": "Roboto Condensed, Arial, sans-serif" }
+    },
+    "size": {
+      "body": { "value": "18px" },
+      "heading-xl": { "value": "48px" }
+    }
+  }
+}

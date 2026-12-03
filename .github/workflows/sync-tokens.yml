@@ -1,0 +1,44 @@
+name: Sync tokens to aem-eds-repoA
+
+on:
+  push:
+    branches: [main]
+    paths: ['tokens/**']
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout aem-eds-token-repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build tokens
+        run: npm ci && npm run build
+
+      - name: Checkout aem-eds-repoA
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.REPO_A || 'sapnadwao/aem-eds-repoA' }}
+          token: ${{ secrets.REPO_A_TOKEN }}
+          path: aem-eds-repoA
+
+      - name: Copy generated CSS
+        run: cp dist/tokens.css aem-eds-repoA/styles/tokens.css
+
+      - name: Open / update sync PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          path: aem-eds-repoA
+          token: ${{ secrets.REPO_A_TOKEN }}
+          branch: chore/design-tokens-sync
+          commit-message: "chore(tokens): sync from ${{ github.repository }}@${{ github.sha }}"
+          title: "Design tokens update (Supernova)"
+          body: |
+            Automated design token sync.
+            Source commit: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
